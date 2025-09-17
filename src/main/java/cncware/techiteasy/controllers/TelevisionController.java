@@ -1,9 +1,7 @@
 package cncware.techiteasy.controllers;
 
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/televisions")
@@ -11,6 +9,16 @@ public class TelevisionController {
 
     @GetMapping
     public ResponseEntity<String> GetTelevisions(){
-        return ResponseEntity.ok("televisions");
+        return ResponseEntity.ok("all televisions");
     }
+
+    @GetMapping("/{id}")
+    public ResponseEntity<String> GetTelevisions(@PathVariable int id){
+        if (id == 1){
+            return ResponseEntity.ok("your specific television");
+        } else {
+            return ResponseEntity.notFound().build();
+        }
+    }
+
 }
