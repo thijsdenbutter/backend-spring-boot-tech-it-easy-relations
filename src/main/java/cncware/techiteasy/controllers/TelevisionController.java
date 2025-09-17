@@ -21,4 +21,14 @@ public class TelevisionController {
         }
     }
 
+    @PostMapping
+    public ResponseEntity<String> CreateTelevision(){
+        return ResponseEntity.created(null).body("Television");
+    }
+
+    @PutMapping()
+    public ResponseEntity<String> ChangeTelevision(@RequestParam int id){
+        return ResponseEntity.ok("Updated television with id " + id);
+    }
+
 }
