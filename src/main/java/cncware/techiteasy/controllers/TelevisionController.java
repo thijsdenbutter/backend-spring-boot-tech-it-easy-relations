@@ -1,5 +1,6 @@
 package cncware.techiteasy.controllers;
 
+import cncware.techiteasy.exceptions.RecordNotFoundException;
 import org.springframework.http.RequestEntity;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -18,7 +19,7 @@ public class TelevisionController {
         if (id == 1){
             return ResponseEntity.ok("your specific television");
         } else {
-            return ResponseEntity.notFound().build();
+            throw new RecordNotFoundException("Id " + id + " is not found");
         }
     }
 
