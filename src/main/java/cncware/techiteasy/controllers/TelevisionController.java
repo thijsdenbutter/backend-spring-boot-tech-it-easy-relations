@@ -1,5 +1,6 @@
 package cncware.techiteasy.controllers;
 
+import org.springframework.http.RequestEntity;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -31,4 +32,8 @@ public class TelevisionController {
         return ResponseEntity.ok("Updated television with id " + id);
     }
 
+    @DeleteMapping("/{id}")
+    public ResponseEntity<String> DeleteTelevision(@PathVariable int id){
+        return ResponseEntity.noContent().build();
+    }
 }
