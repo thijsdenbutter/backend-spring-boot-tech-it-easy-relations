@@ -3,7 +3,7 @@ package cncware.techiteasy.models;
 import jakarta.persistence.*;
 
 @Entity
-@Table(name = "television")
+@Table(name = "televisions")
 public class Television {
 
     @Id
@@ -112,6 +112,7 @@ public class Television {
     public void setAvailableSize(double availableSize) {
         this.availableSize = availableSize;
     }
+
 
     public int getRefreshRate() {
         return refreshRate;
