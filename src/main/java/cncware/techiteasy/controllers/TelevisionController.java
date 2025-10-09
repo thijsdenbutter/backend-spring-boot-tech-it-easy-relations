@@ -1,9 +1,11 @@
 package cncware.techiteasy.controllers;
 
+import cncware.techiteasy.dto.TelevisionInputDto;
+import cncware.techiteasy.dto.TelevisionOutputDto;
 import cncware.techiteasy.exceptions.RecordNotFoundException;
 import cncware.techiteasy.models.Television;
 import cncware.techiteasy.repositories.TelevisionRepository;
-import org.springframework.http.RequestEntity;
+import cncware.techiteasy.service.TelevisionService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -15,19 +17,17 @@ import java.util.Optional;
 public class TelevisionController {
 
 private final TelevisionRepository televisionRepository;
+private final TelevisionService service;
 
-    public TelevisionController(TelevisionRepository televisionRepository) {
+    public TelevisionController(TelevisionRepository televisionRepository, TelevisionService service) {
         this.televisionRepository = televisionRepository;
+        this.service = service;
     }
 
     @GetMapping
-    public ResponseEntity<List<Television>> getTelevisions(){
+    public ResponseEntity<List<TelevisionOutputDto>> getTelevisions(){
 
-        List<Television> televisions;
-
-        televisions = televisionRepository.findAll();
-
-        return ResponseEntity.ok(televisions);
+        return ResponseEntity.ok(service.getAllTelevisions());
     }
 
     @GetMapping("/{id}")
@@ -43,8 +43,9 @@ private final TelevisionRepository televisionRepository;
     }
 
     @PostMapping
-    public ResponseEntity<Television> createTelevision(@RequestBody Television television){
-        return ResponseEntity.created(null).body(televisionRepository.save(television));
+    public ResponseEntity<TelevisionOutputDto> createTelevision(@RequestBody TelevisionInputDto television){
+
+        return ResponseEntity.created(null).body(service.createTelevision(television));
     }
 
     @PutMapping("/{id}")
