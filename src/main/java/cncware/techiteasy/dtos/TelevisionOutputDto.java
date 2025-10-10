@@ -1,6 +1,7 @@
-package cncware.techiteasy.dto;
+package cncware.techiteasy.dtos;
 
-public class TelevisionInputDto {
+public class TelevisionOutputDto {
+    public long id;
     public String type;
     public String brand;
     public String name;

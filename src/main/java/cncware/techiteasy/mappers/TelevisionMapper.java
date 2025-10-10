@@ -1,7 +1,7 @@
-package cncware.techiteasy.mapper;
+package cncware.techiteasy.mappers;
 
-import cncware.techiteasy.dto.TelevisionInputDto;
-import cncware.techiteasy.dto.TelevisionOutputDto;
+import cncware.techiteasy.dtos.TelevisionInputDto;
+import cncware.techiteasy.dtos.TelevisionOutputDto;
 import cncware.techiteasy.models.Television;
 
 import java.util.ArrayList;
