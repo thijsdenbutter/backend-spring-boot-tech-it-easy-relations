@@ -1,6 +1,7 @@
 package cncware.techiteasy.dtos;
 
 public class TelevisionOutputDto {
+
     public long id;
     public String type;
     public String brand;
@@ -18,4 +19,5 @@ public class TelevisionOutputDto {
     public boolean ambiLight;
     public int originalStock;
     public int sold;
+
 }

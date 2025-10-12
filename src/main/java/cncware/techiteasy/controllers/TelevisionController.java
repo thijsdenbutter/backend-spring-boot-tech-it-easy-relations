@@ -2,7 +2,6 @@ package cncware.techiteasy.controllers;
 
 import cncware.techiteasy.dtos.TelevisionInputDto;
 import cncware.techiteasy.dtos.TelevisionOutputDto;
-import cncware.techiteasy.models.Television;
 import cncware.techiteasy.services.TelevisionService;
 import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
