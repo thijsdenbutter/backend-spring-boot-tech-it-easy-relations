@@ -42,29 +42,12 @@ public class TelevisionService {
                         .orElseThrow(()-> new RecordNotFoundException("Television with id " + id + " not found")));
     }
 
-    public TelevisionOutputDto updateTelevision(Long id, TelevisionInputDto television){
+    public TelevisionOutputDto updateTelevision(Long id, TelevisionInputDto inputDto){
 
         Television existingTelevision = repository.findById(id)
                 .orElseThrow(() -> new RecordNotFoundException("Television with id " + id + " not found"));
 
-        Television newTelevision = TelevisionMapper.toEntity(television);
-
-            existingTelevision.setType(newTelevision.getType());
-            existingTelevision.setBrand(newTelevision.getBrand());
-            existingTelevision.setName(newTelevision.getName());
-            existingTelevision.setPrice(newTelevision.getPrice());
-            existingTelevision.setAvailableSize(newTelevision.getAvailableSize());
-            existingTelevision.setRefreshRate(newTelevision.getRefreshRate());
-            existingTelevision.setScreenType(newTelevision.getScreenType());
-            existingTelevision.setScreenQuality(newTelevision.getScreenQuality());
-            existingTelevision.setSmartTv(newTelevision.isSmartTv());
-            existingTelevision.setWifi(newTelevision.isWifi());
-            existingTelevision.setVoiceControl(newTelevision.isVoiceControl());
-            existingTelevision.setHdr(newTelevision.isHdr());
-            existingTelevision.setBluetooth(newTelevision.isBluetooth());
-            existingTelevision.setAmbiLight(newTelevision.isAmbiLight());
-            existingTelevision.setOriginalStock(newTelevision.getOriginalStock());
-            existingTelevision.setSold(newTelevision.getSold());
+        TelevisionMapper.updateEntity(existingTelevision, inputDto);
 
             Television savedTelevision = repository.save(existingTelevision);
 

@@ -65,4 +65,23 @@ public class TelevisionMapper {
         return televisionOutputDtos;
     }
 
+    public static void updateEntity(Television entity, TelevisionInputDto inputDto){
+        entity.setType(inputDto.type);
+        entity.setBrand(inputDto.brand);
+        entity.setName(inputDto.name);
+        entity.setPrice(inputDto.price);
+        entity.setAvailableSize(inputDto.availableSize);
+        entity.setRefreshRate(inputDto.refreshRate);
+        entity.setScreenType(inputDto.screenType);
+        entity.setScreenQuality(inputDto.screenQuality);
+        entity.setSmartTv(inputDto.smartTv);
+        entity.setWifi(inputDto.wifi);
+        entity.setVoiceControl(inputDto.voiceControl);
+        entity.setHdr(inputDto.hdr);
+        entity.setBluetooth(inputDto.bluetooth);
+        entity.setAmbiLight(inputDto.ambiLight);
+        entity.setOriginalStock(inputDto.originalStock);
+        entity.setSold(inputDto.sold);
+    }
+
 }
