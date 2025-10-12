@@ -37,7 +37,7 @@ public class RemoteControllerMapper {
         return outputDto;
     }
 
-    public static List<RemoteControllerOutputDto> ToOutputDtoList(List<RemoteController> entityList){
+    public static List<RemoteControllerOutputDto> toOutputDtoList(List<RemoteController> entityList){
         List<RemoteControllerOutputDto> outputDtoList = new ArrayList<>();
 
         for(RemoteController entity : entityList){
@@ -47,7 +47,7 @@ public class RemoteControllerMapper {
         return outputDtoList;
     }
 
-    public static void UpdateEntity (RemoteController entity, RemoteControllerInputDto inputDto){
+    public static void updateEntity (RemoteController entity, RemoteControllerInputDto inputDto){
         entity.setCompatibleWith(inputDto.compatibleWith);
         entity.setBatteryType(inputDto.batteryType);
         entity.setName(inputDto.name);

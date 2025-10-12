@@ -33,7 +33,7 @@ public class WallBracketMapper {
         return outputDto;
     }
 
-    public static List<WallBracketOutputDto> ToOutputDtoList(List<WallBracket> entityList){
+    public static List<WallBracketOutputDto> toOutputDtoList(List<WallBracket> entityList){
         List<WallBracketOutputDto> outputDtoList = new ArrayList<>();
 
         for(WallBracket entity : entityList){
@@ -43,7 +43,7 @@ public class WallBracketMapper {
         return outputDtoList;
     }
 
-    public static void UpdateEntity (WallBracket entity, WallBracketInputDto inputDto){
+    public static void updateEntity (WallBracket entity, WallBracketInputDto inputDto){
         entity.setSize(inputDto.size);
         entity.setAdjustable(inputDto.adjustable);
         entity.setName(inputDto.name);

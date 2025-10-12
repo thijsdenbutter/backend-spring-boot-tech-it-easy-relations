@@ -19,7 +19,7 @@ public class TelevisionService {
         this.repository = repository;
     }
 
-    public TelevisionOutputDto createTelevision (TelevisionInputDto televisionInputDto){
+    public TelevisionOutputDto createTelevision(TelevisionInputDto televisionInputDto){
 
         Television television = TelevisionMapper.toEntity(televisionInputDto);
         repository.save(television);

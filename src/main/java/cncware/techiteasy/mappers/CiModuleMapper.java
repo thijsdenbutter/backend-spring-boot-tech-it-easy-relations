@@ -30,7 +30,7 @@ public class CiModuleMapper {
         return outputDto;
     }
 
-    public static List<CiModuleOutputDto> ToOutputDtoList(List<CiModule> entityList){
+    public static List<CiModuleOutputDto> toOutputDtoList(List<CiModule> entityList){
         List<CiModuleOutputDto> outputDtoList = new ArrayList<>();
 
         for(CiModule entity : entityList){
@@ -40,7 +40,7 @@ public class CiModuleMapper {
         return outputDtoList;
     }
 
-    public static void UpdateEntity (CiModule entity, CiModuleInputDto inputDto){
+    public static void updateEntity (CiModule entity, CiModuleInputDto inputDto){
         entity.setName(inputDto.name);
         entity.setType(inputDto.type);
         entity.setPrice(inputDto.price);
