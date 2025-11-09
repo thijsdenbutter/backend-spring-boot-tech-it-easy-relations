@@ -1,5 +1,6 @@
 package cncware.techiteasy.controllers;
 
+import cncware.techiteasy.dtos.IdInputDto;
 import cncware.techiteasy.dtos.TelevisionInputDto;
 import cncware.techiteasy.dtos.TelevisionOutputDto;
 import cncware.techiteasy.services.TelevisionService;
@@ -49,4 +50,24 @@ private final TelevisionService service;
         service.deleteTelevision(id);
         return ResponseEntity.noContent().build();
     }
+
+    @PutMapping("/{id}/remote-controller")
+    public ResponseEntity<TelevisionOutputDto> assignRemoteControllerToTelevision(@PathVariable long id, @RequestBody IdInputDto remoteControllerIdInput){
+
+        return ResponseEntity.ok(service.assignRemoteControllerToTelevision(id, remoteControllerIdInput.id));
+    }
+
+    @PutMapping("/{id}/ci-module")
+    public ResponseEntity<TelevisionOutputDto> assignCiModuleToTelevision(@PathVariable long id, @RequestBody IdInputDto ciModuleIdInput){
+
+        return ResponseEntity.ok(service.assignCiModuleToTelevision(id, ciModuleIdInput.id));
+    }
+
+    @PutMapping("/{id}/wall-bracket")
+    public ResponseEntity<TelevisionOutputDto> assignWallBracketToTelevision(@PathVariable long id, @RequestBody IdInputDto wallBracketIdInput){
+
+        return ResponseEntity.ok(service.assignWallBracketToTelevision(id, wallBracketIdInput.id));
+    }
+
+
 }

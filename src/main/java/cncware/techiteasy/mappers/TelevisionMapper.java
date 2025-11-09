@@ -54,6 +54,18 @@ public class TelevisionMapper {
         outputDto.originalStock = entity.getOriginalStock();
         outputDto.sold = entity.getSold();
 
+        if (entity.getRemoteController() != null){
+            outputDto.remoteController = RemoteControllerMapper.toOutputDto(entity.getRemoteController());
+        }
+
+        if (entity.getCiModule() != null){
+            outputDto.ciModule = CiModuleMapper.toOutputDto(entity.getCiModule());
+        }
+
+        if (entity.getWallBrackets() != null){
+            outputDto.wallBrackets = WallBracketMapper.toOutputDtoList(entity.getWallBrackets());
+        }
+
         return outputDto;
     }
 

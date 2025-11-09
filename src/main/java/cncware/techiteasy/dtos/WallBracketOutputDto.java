@@ -7,5 +7,4 @@ public class WallBracketOutputDto {
     public boolean adjustable;
     public String name;
     public double price;
-
 }

@@ -1,9 +1,9 @@
 package cncware.techiteasy.models;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.Id;
-import jakarta.persistence.Table;
+import jakarta.persistence.*;
+
+import java.util.ArrayList;
+import java.util.List;
 
 
 @Entity
@@ -17,6 +17,9 @@ public class WallBracket {
     private boolean adjustable;
     private String name;
     private double price;
+
+    @ManyToMany(mappedBy = "wallBrackets")
+    private List<Television> televisions;
 
     public long getId() {
         return id;
@@ -56,5 +59,14 @@ public class WallBracket {
 
     public void setPrice(double price) {
         this.price = price;
+    }
+
+    public List<Television> getTelevisions() {
+        return televisions;
+    }
+
+    public void setTelevisions(Television television) {
+        if (televisions != null) televisions = new ArrayList<>();
+        this.televisions.add(television);
     }
 }

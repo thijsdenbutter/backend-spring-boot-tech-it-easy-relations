@@ -1,6 +1,10 @@
 package cncware.techiteasy.models;
 
+import ch.qos.logback.core.model.IncludeModel;
 import jakarta.persistence.*;
+
+import java.util.ArrayList;
+import java.util.List;
 
 @Entity
 @Table(name = "televisions")
@@ -25,6 +29,22 @@ public class Television {
     private boolean ambiLight;
     private int originalStock;
     private int sold;
+
+    @OneToOne
+    @JoinColumn(name = "remoteControllerId")
+    private RemoteController remoteController;
+
+    @ManyToOne
+    @JoinColumn(name = "ci_module_id")
+    private CiModule ciModule;
+
+    @ManyToMany
+    @JoinTable(
+            name = "televisions_wallbrackets",
+            joinColumns = @JoinColumn(name = "television_id"),
+            inverseJoinColumns = @JoinColumn(name = "wallbracket_id")
+    )
+    private List<WallBracket> wallBrackets;
 
     public long getId() {
         return id;
@@ -161,5 +181,30 @@ public class Television {
 
     public void setSold(int sold) {
         this.sold = sold;
+    }
+
+    public RemoteController getRemoteController() {
+        return remoteController;
+    }
+
+    public void setRemoteController(RemoteController remoteController) {
+        this.remoteController = remoteController;
+    }
+
+    public CiModule getCiModule() {
+        return ciModule;
+    }
+
+    public void setCiModule(CiModule ciModule) {
+        this.ciModule = ciModule;
+    }
+
+    public List<WallBracket> getWallBrackets() {
+        return wallBrackets;
+    }
+
+    public void setWallBrackets(WallBracket wallBracket) {
+        if (wallBrackets == null) wallBrackets = new ArrayList<>();
+        this.wallBrackets.add(wallBracket);
     }
 }

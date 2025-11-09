@@ -10,7 +10,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
-@RequestMapping("/wall-bracket")
+@RequestMapping("/wall-brackets")
 public class WallBracketController {
 
     private final WallBracketService service;
