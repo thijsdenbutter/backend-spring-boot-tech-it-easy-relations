@@ -1,6 +1,9 @@
 package cncware.techiteasy.dtos;
 
+import java.util.List;
+
 public class TelevisionOutputDto {
+
     public long id;
     public String type;
     public String brand;
@@ -18,4 +21,8 @@ public class TelevisionOutputDto {
     public boolean ambiLight;
     public int originalStock;
     public int sold;
+    public RemoteControllerOutputDto remoteController;
+    public CiModuleOutputDto ciModule;
+    public List<WallBracketOutputDto> wallBrackets;
+
 }

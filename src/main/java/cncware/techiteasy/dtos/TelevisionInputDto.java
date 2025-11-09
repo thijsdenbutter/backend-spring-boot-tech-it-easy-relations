@@ -6,6 +6,7 @@ import jakarta.validation.constraints.Positive;
 import org.springframework.format.annotation.NumberFormat;
 
 public class TelevisionInputDto {
+
     @NotBlank
     public String type;
 
@@ -43,4 +44,5 @@ public class TelevisionInputDto {
 
     @Min(0)
     public int sold;
+
 }
