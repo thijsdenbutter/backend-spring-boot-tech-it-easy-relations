@@ -5,7 +5,7 @@ import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 
 import java.util.Set;
 
-public class UserOutputDto {
+public class UserDto {
 
     public String username;
     public String password;

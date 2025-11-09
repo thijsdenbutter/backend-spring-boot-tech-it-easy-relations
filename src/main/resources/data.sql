@@ -38,3 +38,13 @@ VALUES
     (1, 'Small', false, 'FixedMount 200', 34.95),
     (2, 'Medium', true, 'FlexMount 400', 59.99),
     (3, 'Large', true, 'HeavyDuty 800', 79.50);
+-- ============================================
+--   Table: users
+-- ============================================
+INSERT INTO users (username, password, enabled, apikey, email)
+VALUES ('henk', '$2a$12$G40aBjz8nDmqLd4Ce6acRuJG3CG53Wd8jPgE6nC6NpK4PO77krAW6', true, '7847493', 'test@testy.tst');
+
+-- ============================================
+--   Table: authorities
+-- ============================================
+INSERT INTO authorities (username, authority) VALUES ('henk', 'ROLE_ADMIN');
